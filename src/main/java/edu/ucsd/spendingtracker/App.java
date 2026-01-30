@@ -10,11 +10,12 @@ import edu.ucsd.spendingtracker.view.SpendingView;
 import edu.ucsd.spendingtracker.view.SummaryView;
 import javafx.application.Application;
 import javafx.stage.Stage;
+import edu.ucsd.spendingtracker.datasource.SqlDataSource;
 
 public class App extends Application {
     @Override
     public void start(Stage primaryStage) {
-        InMemoryDataSource dataSource = InMemoryDataSource.getDefaultDataSource();
+        SqlDataSource dataSource = new SqlDataSource();
         ExpenseRepository repository = new ExpenseRepository(dataSource);
 
         Model sharedModel = new Model(repository);
